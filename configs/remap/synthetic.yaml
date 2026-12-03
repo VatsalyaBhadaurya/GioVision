@@ -1,0 +1,15 @@
+# Identity remap for the synthetic smoke-test dataset: masks are already stored
+# in canonical GeoVision ids (0..8). Used only for pipeline validation/tests.
+dataset: synthetic
+type: index
+ignore_index: 255
+mapping:
+  0: 0
+  1: 1
+  2: 2
+  3: 3
+  4: 4
+  5: 5
+  6: 6
+  7: 7
+  8: 8

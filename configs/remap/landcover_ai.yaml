@@ -1,0 +1,15 @@
+# LandCover.ai -> GeoVision label remapping.
+# LandCover.ai native labels (single-channel index masks):
+#   0 background, 1 building, 2 woodland, 3 water, 4 road
+# Reference: Boguszewski et al., LandCover.ai (CVPRW 2021).
+#
+# No grassland/barren/walking_path/impervious labels in this dataset.
+dataset: landcover_ai
+type: index
+ignore_index: 255
+mapping:
+  0: 0    # background
+  1: 4    # building
+  2: 1    # woodland -> vegetation
+  3: 3    # water
+  4: 5    # road

@@ -1,0 +1,58 @@
+# GeoVision base training configuration.
+# Override any field from the CLI, e.g.:
+#   python train.py --config configs/base.yaml --epochs 50 --batch-size 8
+#
+# Defaults are tuned for an NVIDIA RTX 4050 Laptop GPU (6 GB VRAM).
+
+seed: 42
+
+classes_config: configs/classes.yaml   # canonical taxonomy (ignore_index, names, colors)
+
+data:
+  # A dataset manifest is a CSV/JSON produced by the dataset adapters
+  # (scripts/prepare_dataset.py). It lists image/mask paths and a split column.
+  dataset: loveda                      # loveda | landcover_ai | deepglobe
+  root: data/loveda                    # dataset root (NOT committed)
+  manifest: data/loveda/manifest.csv   # generated manifest with splits
+  remap_config: configs/remap/loveda.yaml
+  image_size: 512                      # train/val crop size (square)
+  num_workers: 4
+  pin_memory: true
+
+model:
+  arch: unet                           # unet | deeplabv3plus | fpn | segformer | attention_unet
+  encoder: resnet34                    # smp encoder name (ignored by segformer)
+  encoder_weights: imagenet            # imagenet | null
+  in_channels: 3
+
+train:
+  epochs: 50
+  batch_size: 4
+  grad_accum_steps: 2                  # effective batch = batch_size * grad_accum_steps
+  lr: 0.0006
+  weight_decay: 0.01
+  optimizer: adamw
+  scheduler: cosine                    # cosine | poly | none
+  warmup_epochs: 2
+  amp: true                            # mixed precision
+  clip_grad_norm: 1.0
+  early_stopping_patience: 10          # epochs without val mIoU improvement
+  log_interval: 20                     # steps between train-loss logs
+
+loss:
+  type: combined                       # ce | dice | combined
+  ce_weight: 1.0
+  dice_weight: 1.0
+  class_weights: auto                  # auto (inverse-freq from train split) | null | [w0, w1, ...]
+
+augmentation:
+  hflip: true
+  vflip: true
+  rotate90: true
+  brightness_contrast: true
+  scale_limit: 0.1
+
+output:
+  dir: runs                            # per-run artifacts land in runs/<run_name>
+  run_name: null                       # null -> auto timestamp+arch
+  save_best_only: true

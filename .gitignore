@@ -1,0 +1,39 @@
+# Datasets & raw imagery — never commit (all data is local)
+/data/
+datasets/downloads/
+*.tif
+*.tiff
+*.png
+*.jpg
+*.jpeg
+!docs/**/*.png
+!docs/**/*.jpg
+
+# Model weights & checkpoints
+*.pt
+*.pth
+*.ckpt
+*.onnx
+models/weights/
+
+# Training artifacts
+outputs/
+runs/
+wandb/
+lightning_logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

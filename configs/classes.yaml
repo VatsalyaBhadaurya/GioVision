@@ -1,0 +1,47 @@
+# GeoVision canonical class taxonomy.
+# This is the single source of truth for classes across the whole project.
+# Dataset adapters remap their native labels into THESE ids (see configs/remap/).
+#
+# ignore_index pixels are excluded from loss and metrics. Use it for:
+#   - genuinely unlabeled / nodata pixels
+#   - classes a given dataset does NOT provide (do not fabricate them)
+
+ignore_index: 255
+
+classes:
+  - id: 0
+    name: background
+    color: [0, 0, 0]
+    description: Background / unclassified / clutter.
+  - id: 1
+    name: vegetation
+    color: [34, 139, 34]
+    description: Trees, forest, dense vegetation.
+  - id: 2
+    name: grassland
+    color: [154, 205, 50]
+    description: Grass, low vegetation, agricultural grass cover.
+  - id: 3
+    name: water
+    color: [30, 144, 255]
+    description: Rivers, lakes, ponds, sea.
+  - id: 4
+    name: building
+    color: [220, 20, 60]
+    description: Buildings and built-up structures.
+  - id: 5
+    name: road
+    color: [128, 128, 128]
+    description: Roads and vehicular transportation infrastructure.
+  - id: 6
+    name: walking_path
+    color: [255, 165, 0]
+    description: Pedestrian trails / walking paths. ONLY from datasets that label them.
+  - id: 7
+    name: barren
+    color: [160, 120, 80]
+    description: Bare soil, sand, rocky terrain.
+  - id: 8
+    name: impervious
+    color: [190, 190, 190]
+    description: Impervious surfaces, parking areas, paved non-road surfaces.

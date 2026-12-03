@@ -1,0 +1,33 @@
+# DeepGlobe Land Cover -> GeoVision label remapping.
+# DeepGlobe masks are RGB-encoded (3-channel), 7 classes:
+#   urban_land   (0,255,255)
+#   agriculture  (255,255,0)
+#   rangeland    (255,0,255)
+#   forest_land  (0,255,0)
+#   water        (0,0,255)
+#   barren_land  (255,255,255)
+#   unknown      (0,0,0)  -> ignore
+# Reference: Demir et al., DeepGlobe (CVPRW 2018).
+#
+# urban_land is built-up / man-made -> mapped to building. agriculture and
+# rangeland both map to grassland. No road/walking_path/impervious split exists
+# in DeepGlobe, so those canonical classes are not produced here.
+dataset: deepglobe
+type: rgb
+ignore_index: 255
+default: ignore      # any color not listed below -> ignore
+mapping:
+  - color: [0, 255, 255]     # urban_land
+    to: 4
+  - color: [255, 255, 0]     # agriculture
+    to: 2
+  - color: [255, 0, 255]     # rangeland
+    to: 2
+  - color: [0, 255, 0]       # forest_land
+    to: 1
+  - color: [0, 0, 255]       # water
+    to: 3
+  - color: [255, 255, 255]   # barren_land
+    to: 7
+  - color: [0, 0, 0]         # unknown
+    to: ignore
